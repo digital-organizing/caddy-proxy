@@ -1,13 +1,18 @@
 # caddy-proxy
 
 The Caddy image the app hosts of digital-organizing run as their proxy: the
-official `caddy` image with three extra modules:
+official `caddy` image with these extra modules:
 [replace-response](https://github.com/caddyserver/replace-response), which
 rewrites text in pages passed on from another site;
 [caddy-dns/infomaniak](https://github.com/caddy-dns/infomaniak), with which
-Caddy gets wildcard certificates through Infomaniak's DNS; and
+Caddy gets wildcard certificates through Infomaniak's DNS;
 [caddy-ratelimit](https://github.com/mholt/caddy-ratelimit), which limits how
-many requests one visitor may make.
+many requests one visitor may make;
+[coraza-caddy](https://github.com/corazawaf/coraza-caddy), a web application
+firewall with the OWASP Core Rule Set built in; and
+[caddy-crowdsec-bouncer](https://github.com/hslatman/caddy-crowdsec-bouncer),
+which refuses addresses CrowdSec has banned and asks CrowdSec's own WAF
+(AppSec) about each request. CrowdSec itself runs beside the proxy.
 
 It holds no configuration and no token. Which app host runs which tag, and the proxy's
 config, are in the `infra` repository (role `caddy_proxy`).
